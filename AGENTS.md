@@ -213,15 +213,21 @@
   bare `#123`). Omit routine CI/validation notes; add a one-line validation note only for
   change-specific checks CI doesn't cover (manual evidence, non-obvious test selection). Keep the
   PR template's checklist.
-- An automatic PR review agent reviews every PR and posts findings as inline review threads; treat
-  them like any reviewer's — reply, then resolve before merge. The reviewer is configured outside the
-  repo (provider settings), so keep guidance here agent-agnostic. What it flags is tuned by the
-  `## Review guidelines` section below.
-- Review-agent budget (its quota is limited): run a local adversarial review and fix its findings
-  before marking a PR ready. Max two agent rounds per PR: the automatic pass on ready, plus one
-  re-request only if that pass raised P0/P1. Verify later fixes with a local review, reply to and
-  resolve the threads, and file leftover below-P1 findings (nits, edge cases) as follow-up issues.
-  Prefer smaller PRs for core changes over repeated review rounds on one.
+- An automatic PR review agent (PR-Agent through OpenRouter,
+  [`pr-review.yml`](.github/workflows/pr-review.yml), settings in
+  [`.pr_agent.toml`](.pr_agent.toml)) reviews once when a PR into `main` opens ready, leaves draft
+  or is reopened with a changed diff; pushes are not re-reviewed, and Dependabot and fork PRs are
+  skipped. It posts as `github-actions[bot]`: a summary comment plus inline review threads, never an
+  approval. Treat its threads like any reviewer's: reply, then resolve before merge. A successful
+  `PR review` run with no threads means it found nothing; a skipped or failed run is no review. What
+  it flags is tuned by the `## Review guidelines` section below.
+- Review-agent budget (each pass spends OpenRouter credit): run a local adversarial review and fix
+  its findings before marking a PR ready. Max two agent rounds per PR: the automatic pass on ready,
+  plus one re-request only if that pass raised P0/P1. Re-request with a PR comment that is exactly
+  `/review` (`gh pr comment <n> --body /review`); anything more, even a trailing space, is ignored.
+  Verify later fixes with a local review, reply to and resolve the threads, and file leftover
+  below-P1 findings (nits, edge cases) as follow-up issues. Prefer smaller PRs for core changes over
+  repeated review rounds on one.
 
 ## Review guidelines
 
