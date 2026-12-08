@@ -15,10 +15,10 @@
   never belong in this repo; without such a server, skip this section.
 - This repo's memory group is `photon-grove/evt`; every call names it.
 - **Recall first:** at the start of substantive work, `search_memory {query, group:
-  "photon-grove/evt"}` for the topic (and `get_memory` for a known id).
+"photon-grove/evt"}` for the topic (and `get_memory` for a known id).
 - **Remember outcomes:** before ending substantive work, `remember` what a future session needs
   (decisions with reasons, gotchas, follow-ups) as `{id: "<kebab-topic>", group:
-  "photon-grove/evt", corpus: "explicit", source: "<PR/issue/path>", text}`. Deterministic ids
+"photon-grove/evt", corpus: "explicit", source: "<PR/issue/path>", text}`. Deterministic ids
   overwrite instead of duplicating.
 - Session transcripts sync automatically through harness hooks, so keep `remember` for distilled
   outcomes, not raw logs. Never store secrets.
@@ -60,9 +60,9 @@
   `scripts/compat-integration.sh dynamo|postgres`. Never hand-edit fixtures.
   The exception is a Rust-first extension's fixtures (ADR 0005): Rust generates them,
   `compat/fixtures/journal.json` with `EVT_UPDATE_FIXTURES=1 cargo test -p evt-compat --test
-  journal_fixtures` and `compat/fixtures/lambda.json` with `EVT_UPDATE_FIXTURES=1 cargo test -p
-  photon-evt-lambda --all-features --test fixtures` (then `pnpm exec moon run evt-lambda:test
-  evt-lambda:runtimes`).
+journal_fixtures` and `compat/fixtures/lambda.json` with `EVT_UPDATE_FIXTURES=1 cargo test -p
+photon-evt-lambda --all-features --test fixtures` (then `pnpm exec moon run evt-lambda:test
+evt-lambda:runtimes`).
 - Update documentation when behavior changes: the README of the unit you changed (`README.md`,
   `go/README.md`, `crates/*/README.md`), `docs/guide/`, `docs/reference/storage-format.md` (normative),
   and `docs/internal/behavioral-invariants.md`.
@@ -139,11 +139,11 @@
     (tsc, oxlint with `--deny-warnings`, the import check, Vitest, and the fixture runner on Node,
     Bun and Deno)
   - TypeScript Lambda helpers: `pnpm exec moon run evt-lambda:check evt-lambda:test
-    evt-lambda:runtimes`
+evt-lambda:runtimes`
   - Rust (toolchain pinned in `rust-toolchain.toml`): `pnpm exec moon run evt-rust:check
-    evt-rust:test` (fmt check, clippy `-D warnings`, tests)
+evt-rust:test` (fmt check, clippy `-D warnings`, tests)
   - Rust and cross-language integration: `pnpm exec moon run evt-rust:integration
-    evt-rust:integration-postgres`
+evt-rust:integration-postgres`
 
 ## Integration Tests
 
@@ -171,7 +171,7 @@
   - `pnpm exec moon run evt:check evt:lint evt:test website:typecheck website:build website:test react-flow-diagrams:test`
   - `pnpm exec moon run evt-rust:check evt-rust:test` (Rust job)
   - `pnpm exec moon run evt-ts:check evt-ts:test evt-ts:runtimes evt-lambda:check evt-lambda:test
-    evt-lambda:runtimes`, then the fixture runners on Node 22.12 (TypeScript job)
+evt-lambda:runtimes`, then the fixture runners on Node 22.12 (TypeScript job)
 - CI integration checks start Moto or PostgreSQL, apply the local Terraform, and run
   `evt:integration` / `evt:integration-postgres`, plus `evt-rust:integration` /
   `evt-rust:integration-postgres` when the storage format may have changed or the TypeScript
@@ -213,7 +213,7 @@
   bare `#123`). Omit routine CI/validation notes; add a one-line validation note only for
   change-specific checks CI doesn't cover (manual evidence, non-obvious test selection). Keep the
   PR template's checklist.
-- An automatic PR review agent (PR-Agent through OpenRouter,
+- An automatic PR review agent (PR-Agent on the Claude API, OpenRouter fallback,
   [`pr-review.yml`](.github/workflows/pr-review.yml), settings in
   [`.pr_agent.toml`](.pr_agent.toml)) reviews once when a PR into `main` opens ready, leaves draft
   or is reopened with a changed diff; pushes are not re-reviewed, and Dependabot and fork PRs are
@@ -221,7 +221,7 @@
   approval. Treat its threads like any reviewer's: reply, then resolve before merge. A successful
   `PR review` run with no threads means it found nothing; a skipped or failed run is no review. What
   it flags is tuned by the `## Review guidelines` section below.
-- Review-agent budget (each pass spends OpenRouter credit): run a local adversarial review and fix
+- Review-agent budget (each pass spends API credit): run a local adversarial review and fix
   its findings before marking a PR ready. Max two agent rounds per PR: the automatic pass on ready,
   plus one re-request only if that pass raised P0/P1. Re-request with a PR comment that is exactly
   `/review` (`gh pr comment <n> --body /review`); anything more, even a trailing space, is ignored.
