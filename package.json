@@ -24,7 +24,7 @@
     "test": "moon run :test"
   },
   "devDependencies": {
-    "@moonrepo/cli": "2.6.5",
-    "prettier": "^3.10.1"
+    "@moonrepo/cli": "2.6.8",
+    "prettier": "^3.10.2"
   }
 }
