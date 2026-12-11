@@ -41,7 +41,9 @@ auto_improve = false
 extra_instructions = """\
 Follow the `## Review guidelines` section of AGENTS.md. Start each finding with its severity: \
 `P0` (must fix before merge), `P1` (should fix) or `nit`. Correctness over style. Report only \
-findings you can tie to a changed line, and do not restate what CI enforces."""
+findings you can tie to a changed line, and do not restate what CI enforces. \
+Write each finding in clear, concise plain prose: what is wrong and why it matters, then the \
+fix. No filler, hedging or praise."""
 num_max_findings = 8
 # No labels: the review's findings already say what a label would.
 enable_review_labels_security = false

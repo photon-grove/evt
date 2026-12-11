@@ -217,7 +217,7 @@ evt-lambda:runtimes`, then the fixture runners on Node 22.12 (TypeScript job)
   [`pr-review.yml`](.github/workflows/pr-review.yml), settings in
   [`.pr_agent.toml`](.pr_agent.toml)) reviews once when a PR into `main` opens ready, leaves draft
   or is reopened with a changed diff; pushes are not re-reviewed, and Dependabot and fork PRs are
-  skipped. It posts as `github-actions[bot]`: a summary comment plus inline review threads, never an
+  skipped. It posts as Grove Warden (`grove-warden[bot]`, a GitHub App): a summary comment plus inline review threads, never an
   approval. Treat its threads like any reviewer's: reply, then resolve before merge. A successful
   `PR review` run with no threads means it found nothing; a skipped or failed run is no review. What
   it flags is tuned by the `## Review guidelines` section below.
