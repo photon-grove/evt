@@ -44,10 +44,10 @@
   },
   "devDependencies": {
     "@photon-grove/evt": "workspace:*",
-    "@types/aws-lambda": "8.10.164",
-    "@types/node": "^26.6.6",
-    "oxlint": "1.94.0",
+    "@types/aws-lambda": "8.10.165",
+    "@types/node": "^26.6.12",
+    "oxlint": "1.97.0",
     "typescript": "^7.0.2",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
