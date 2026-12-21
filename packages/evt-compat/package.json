@@ -15,11 +15,11 @@
     "@photon-grove/evt-lambda": "workspace:*"
   },
   "devDependencies": {
-    "@aws-sdk/client-dynamodb": "3.1171.0",
-    "@types/node": "^26.6.6",
+    "@aws-sdk/client-dynamodb": "3.1193.0",
+    "@types/node": "^26.6.12",
     "@types/pg": "8.23.1",
-    "oxlint": "1.94.0",
+    "oxlint": "1.98.0",
     "pg": "8.23.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
